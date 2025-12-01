@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Aptos Pay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .analytics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles - Keeping them as is for context */
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .logo h2 {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+
+        .analytics-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: var(--primary-text);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-text);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-text);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .user-menu:hover {
+            opacity: 0.8;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--background-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        /* Analytics Layout */
+        .analytics-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            /* Align items to stretch vertically for consistent card heights */
+            align-items: stretch;
+        }
+
+        .analytics-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            /* REMOVE fixed height: 400px; */
+            display: flex; /* Use flex to manage inner content layout */
+            flex-direction: column;
+        }
+
+        .analytics-header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .analytics-header-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Bar Graph Styles */
+        .bar-graph-container {
+            /* Set a sufficient height for the graph to define card height */
+            height: 620px; 
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 10px;
+            flex-grow: 1; /* Allow container to take available space */
+        }
+
+        .bar {
+            width: 50px;
+            background-color: var(--primary-text);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 0.3s ease;
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Categories List Styles */
+        .categories-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            /* Allow the list to grow and fill the remaining space */
+            flex-grow: 1; 
+            /* Enable scrolling if content exceeds height */
+            overflow-y: auto; 
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: var(--background-light);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .category-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .category-name {
+            font-weight: 500;
+        }
+
+        .category-percentage {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+        }
+
+        .category-amount {
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .analytics-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .analytics-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            
+            .analytics-nav {
+                gap: 1rem;
+            }
+            
+            .user-menu {
+                align-self: flex-end;
+            }
+            
+            /* Adjust graph height for mobile view */
+            .bar-graph-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="analytics-container">
+        <header class="analytics-header">
+            <div class="logo">
+                <h2>Appi_Pay</h2>
+            </div>
+            <nav class="analytics-nav">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analytics.html" class="nav-link active">Analytics</a>
+                <a href="ai_mode.html" class="nav-link">AI Mode</a>
+            </nav>
+            <div class="user-menu" id="profile-toggle">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name">Profile</span>
+            </div>
+        </header>
+
+        <main class="analytics-main">
+            <div class="analytics-layout">
+                <div class="analytics-card">
+                    <div class="analytics-header-section">
+                        <h3>Spending Overview</h3>
+                    </div>
+                    <div class="bar-graph-container" id="spendingGraph">
+                        </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="analytics-header-section">
+                        <h3>Top Spending Categories</h3>
+                    </div>
+                    <div class="categories-list" id="categoriesList">
+                        </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample data for spending graph
+            const spendingData = [
+                { month: 'Jan', amount: 1200 },
+                { month: 'Feb', amount: 1800 },
+                { month: 'Mar', amount: 1500 },
+                { month: 'Apr', amount: 2200 },
+                { month: 'May', amount: 1900 },
+                { month: 'Jun', amount: 2500 }
+            ];
+
+            // Sample data for categories
+            const categoriesData = [
+                { name: 'Shopping', percentage: 25, amount: 1250 },
+                { name: 'Food & Dining', percentage: 20, amount: 1000 },
+                { name: 'Entertainment', percentage: 15, amount: 750 },
+                { name: 'Transportation', percentage: 12, amount: 600 },
+                { name: 'Utilities', percentage: 10, amount: 500 },
+                { name: 'Other', percentage: 18, amount: 900 }
+            ];
+
+            // --- IMPORTANT CHANGE HERE ---
+            // Get the container and its computed height for dynamic scaling
+            const graphContainer = document.getElementById('spendingGraph');
+            const maxAmount = Math.max(...spendingData.map(item => item.amount));
+            // Get the maximum usable height for the bars, leaving space for labels
+            // Use 300px as a rough max height for bars to fit within the 350px container
+            const maxBarHeight = 300; 
+            
+            spendingData.forEach(item => {
+                // Calculate bar height based on the new maxBarHeight
+                const barHeight = (item.amount / maxAmount) * maxBarHeight; 
+                
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = `${barHeight}px`;
+                
+                const value = document.createElement('div');
+                value.className = 'bar-value';
+                value.textContent = `$${item.amount}`;
+                
+                const label = document.createElement('div');
+                label.className = 'bar-label';
+                label.textContent = item.month;
+                
+                bar.appendChild(value);
+                bar.appendChild(label);
+                graphContainer.appendChild(bar);
+            });
+
+            // Render categories list
+            const categoriesList = document.getElementById('categoriesList');
+            
+            categoriesData.forEach(category => {
+                const categoryItem = document.createElement('div');
+                categoryItem.className = 'category-item';
+                
+                const categoryInfo = document.createElement('div');
+                categoryInfo.className = 'category-info';
+                
+                const categoryName = document.createElement('div');
+                categoryName.className = 'category-name';
+                categoryName.textContent = category.name;
+                
+                const categoryPercentage = document.createElement('div');
+                categoryPercentage.className = 'category-percentage';
+                categoryPercentage.textContent = `${category.percentage}% of total spending`;
+                
+                categoryInfo.appendChild(categoryName);
+                categoryInfo.appendChild(categoryPercentage);
+                
+                const categoryAmount = document.createElement('div');
+                categoryAmount.className = 'category-amount';
+                categoryAmount.textContent = `$${category.amount}`;
+                
+                categoryItem.appendChild(categoryInfo);
+                categoryItem.appendChild(categoryAmount);
+                
+                categoriesList.appendChild(categoryItem);
+            });
+
+            // Profile toggle functionality
+            const profileToggle = document.getElementById('profile-toggle');
+            
+            if (profileToggle) {
+                profileToggle.addEventListener('click', function() {
+                    window.location.href = 'dashboard.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

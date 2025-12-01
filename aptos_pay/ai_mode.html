@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mode - Appi_Pay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        /* Additional inline styles to fix scrolling */
+        .ai-layout {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 20px;
+            align-items: stretch;
+            /* Remove the fixed height to prevent page scrolling */
+            height: auto;
+            min-height: 70vh;
+        }
+
+        .ai-chat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            /* Set a fixed height for the chat card */
+            height: 720px;
+        }
+
+        .ai-chat-window {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            /* Ensure proper scrolling */
+            max-height: calc(100% - 70px);
+        }
+
+        .message {
+            display: flex;
+            max-width: 85%;
+        }
+
+        .user-message {
+            margin-left: auto;
+            
+            color: var(--primary-text);
+            padding: 0.75rem 1rem;
+           
+            font-size: 0.95rem;
+           
+        }
+
+        .ai-message {
+            margin-right: left;
+            background-color: transparent;
+            color: var(--primary-text);
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .chat-input-container input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--background-light);
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .chat-input-container button {
+            background-color: var(--primary-text);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chat-input-container button:hover {
+            background-color: var(--secondary-text);
+        }
+
+        /* AI Agents Section */
+        .ai-agents-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 720px;
+        }
+
+        .agent-card-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .agent-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .agent-card:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-text);
+        }
+
+        .agent-icon {
+            font-size: 2rem;
+            color: var(--primary-text);
+            margin-bottom: 0.75rem;
+        }
+
+        .agent-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .agent-description {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .ai-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-chat-card, .ai-agents-section {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+                <h2>Appi_Pay</h2>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="ai_mode.html" class="nav-link active">AI Mode</a>
+            </nav>
+            <div class="user-menu" id="profile-toggle">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name">Profile</span>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="ai-layout">
+                <div class="ai-chat-card">
+                    <div class="ai-chat-window" id="chatWindow">
+                        
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask Appi Assistant a question...">
+                        <button id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ai-agents-section">
+                    <div class="history-header">
+                        <h1>Specialized AI Agents</h1>
+                    </div>
+                    <div class="agent-card-wrapper">
+                        <div class="agent-card" id="budgetAgent">
+                            <div class="agent-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="agent-name">Budget Planner Agent</div>
+                            <div class="agent-description">Optimize spending and set up smart budgets.</div>
+                        </div>
+
+                        <div class="agent-card" id="securityAgent">
+                            <div class="agent-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="agent-name">Security & Alerts Agent</div>
+                            <div class="agent-description">Monitor suspicious activity and set spending limits.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendButton');
+            const budgetAgent = document.getElementById('budgetAgent');
+            const securityAgent = document.getElementById('securityAgent');
+
+            // Function to handle sending a message
+            function sendMessage() {
+                const messageText = chatInput.value.trim();
+                if (messageText !== "") {
+                    // Remove welcome message if it exists
+                    const welcomeMessage = document.querySelector('.welcome-message');
+                    if (welcomeMessage) {
+                        welcomeMessage.style.display = 'none';
+                    }
+
+                    // Create user message element
+                    const userMsgDiv = document.createElement('div');
+                    userMsgDiv.className = 'message user-message';
+                    userMsgDiv.textContent = messageText;
+                    chatWindow.appendChild(userMsgDiv);
+                    
+                    // Clear input and scroll to bottom
+                    chatInput.value = '';
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+                    // Simulate AI response
+                    setTimeout(() => {
+                        const aiMsgDiv = document.createElement('div');
+                        aiMsgDiv.className = 'message ai-message';
+                        
+                        // Simple response logic based on keywords
+                        let response = "I understand you're asking about: " + messageText + ". In a real implementation, I would provide a detailed response based on your financial data.";
+                        
+                        if (messageText.toLowerCase().includes('budget') || messageText.toLowerCase().includes('spending')) {
+                            response = "Based on your spending patterns, I recommend allocating more funds to essentials and reducing discretionary spending. Would you like me to create a customized budget plan?";
+                        } else if (messageText.toLowerCase().includes('security') || messageText.toLowerCase().includes('fraud')) {
+                            response = "Your account security is important. I've reviewed recent transactions and everything appears normal. Would you like to set up additional security alerts?";
+                        } else if (messageText.toLowerCase().includes('balance') || messageText.toLowerCase().includes('money')) {
+                            response = "Your current balance is $2,458.90. Would you like a breakdown of your spending by category?";
+                        }
+                        
+                        aiMsgDiv.textContent = response;
+                        chatWindow.appendChild(aiMsgDiv);
+                        chatWindow.scrollTop = chatWindow.scrollHeight;
+                    }, 1000);
+                }
+            }
+
+            // Agent click handlers
+            budgetAgent.addEventListener('click', function() {
+                chatInput.value = "Can you help me create a budget plan?";
+                sendMessage();
+            });
+
+            securityAgent.addEventListener('click', function() {
+                chatInput.value = "Review my account for any security concerns";
+                sendMessage();
+            });
+
+            // Event listeners for sending messages
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Profile toggle functionality
+            const profileToggle = document.getElementById('profile-toggle');
+            
+            if (profileToggle) {
+                profileToggle.addEventListener('click', function() {
+                    window.location.href = 'dashboard.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

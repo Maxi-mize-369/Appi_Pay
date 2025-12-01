@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptos Pay: Global Payments, Zero Friction</title>
+    <link rel="stylesheet" href="/landing_page_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>Appi_Pay</h2>
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#photon">Integration</a>
+            <a href="#impact">Impact</a>
+        </nav>
+        <button id="get-started-btn" class="cta-button">
+            Launch App
+        </button>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1>Global Value Transfer. Instant Finality.</h1>
+                <h2>Aptos-native payments engineered for simplicity and scale.</h2>
+                <p>Facilitate instant, secure value transfer across any border. Transactions are processed on the Aptos ledger but abstracted into your local currency for familiar, frictionless use.</p>
+                <div class="hero-buttons">
+                    <button id="demo-btn" class="primary-cta">Login</button>
+                    <button class="secondary-cta">Documentation</button>
+                </div>
+            </div>
+            <!-- <div class="hero-image">
+                [Aptos Pay App Interface Placeholder]
+            </div> -->
+        </section>
+
+        <section id="features" class="features-section">
+            <span class="section-tag">CORE ARCHITECTURE</span>
+            <h2>Efficiency. Security. Abstraction.</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>01. Fiat Abstraction</h3>
+                    <p>Transactions are initiated and settled in local currency denominations. The underlying crypto complexity is entirely managed by the platform.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>02. Move Smart Routing</h3>
+                    <p>A specialized Move function performs atomic, cross-DEX liquidity aggregation to minimize slippage and guarantee the best rate for every settlement.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>03. Photon Identity</h3>
+                    <p>Passwordless onboarding via email/social login. Removes all key management friction, enabling true mass-market adoption.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>04. Sub-Second Settlement</h3>
+                    <p>Leveraging Aptos's core speed to ensure instant finality, enabling real-time retail and commerce payments.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="photon" class="photon-section">
+            <span class="section-tag">PHOTON INTEGRATION</span>
+            <h2>Incentives Drive Adoption.</h2>
+
+            <div class="photon-content">
+                <div class="photon-feature-card">
+                    <h3>Fee-Back Rewards</h3>
+                    <p>Utilizing a rewarded event loop to instantly credit transaction fees back to the user in PAT tokens, creating a net zero-cost payment experience.</p>
+                </div>
+                <div class="photon-feature-card">
+                    <h3>Attribution Layer</h3>
+                    <p>Track merchant adoption and user referrals using the Photon attribution API to incentivize ecosystem growth and liquidity provision.</p>
+                </div>
+                <div class="photon-feature-card">
+                    <h3>Embedded Wallet</h3>
+                    <p>The core mechanism for our frictionless onboarding. Auto-generates a secure, non-custodial wallet tied to the user's Photon ID.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Aptos Pay: Engineered for the Future of Finance. &copy; Hackathon Project.</p>
+    </footer>
+
+    <!-- Replace the modal section in landing_page.html -->
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h3 class="modal-heading">Log In</h3>
+        <p class="modal-subtext">Secure access powered by Photon.</p>
+        
+        <!-- Add email login form -->
+        <form id="email-login-form" class="email-login-form">
+            <input type="email" id="email-input" placeholder="Enter your email" required>
+            <button type="submit" class="modal-cta-button">Continue with Email</button>
+        </form>
+        
+        <div class="modal-divider">or</div>
+        
+        <div class="social-login">
+            <button class="social-button" id="google-login">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+            <button class="social-button" id="facebook-login">
+                <i class="fab fa-facebook"></i> Continue with Facebook
+            </button>
+        </div>
+        
+        <p class="modal-footer-text">By continuing, you agree to our Terms and Conditions.</p>
+    </div>
+</div>
+    <script src="/landing_page_login.js"></script>
+</body>
+</html>

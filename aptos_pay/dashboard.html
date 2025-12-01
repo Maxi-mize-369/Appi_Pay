@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Aptos Pay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+                <h2>Appi_Pay</h2>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="ai_mode.html" class="nav-link">AI Mode</a>
+            </nav>
+            <div class="user-menu" id="profile-toggle">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name">Profile</span>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-layout">
+                <!-- Left Column: Balance Cards and Action Sections -->
+                <div class="left-column">
+                    <!-- Balance Cards -->
+                    <div class="balance-section">
+                        <div class="balance-card">
+                            <div class="balance-header">
+                                <h3>Total Balance</h3>
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="balance-amount">$ 0</div>
+                            <div class="balance-subtext">APT 0 ≈ $ 0</div>
+                        </div>
+                        
+                        <div class="balance-card secondary">
+                            <div class="balance-header">
+                                <h3>Available</h3>
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="balance-amount">$ 0</div>
+                            <div class="balance-subtext">Ready to use</div>
+                        </div>
+                        
+                        <div class="balance-card secondary">
+                            <div class="balance-header">
+                                <h3>Rewards</h3>
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="balance-amount">$ 0</div>
+                            <div class="balance-subtext">PAT 0</div>
+                        </div>
+                    </div>
+
+                    <!-- Transfer and Receive Section -->
+                    <div class="action-section">
+                        <div class="action-card transfer-card">
+                            <h3 class="action-title">Send Money</h3>
+                            <form class="transfer-form">
+                                <div class="form-group">
+                                    <label for="recipient">Recipient Address</label>
+                                    <input type="text" id="recipient" placeholder="Enter Aptos address or username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="amount">Amount</label>
+                                    <div class="amount-input">
+                                        <span class="currency">$</span>
+                                        <input type="number" id="amount" placeholder="0.00">
+                                        <div class="currency-selector">
+                                            <span>USD</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="note">Note (Optional)</label>
+                                    <input type="text" id="note" placeholder="Add a message">
+                                </div>
+                                <button type="submit" class="transfer-button">
+                                    Make Payment
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="action-card receive-card">
+                            <h3 class="action-title">Receive Money</h3>
+                            <div class="qr-container">
+                                <div class="qr-code">
+                                    <!-- Dummy QR Code -->
+                                    <div class="qr-placeholder">
+                                        <div class="qr-pattern"></div>
+                                        <div class="qr-pattern"></div>
+                                        <div class="qr-pattern"></div>
+                                        <div class="qr-text">Scan to Pay</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="address-display">
+                                <p>Your Aptos Address</p>
+                                <div class="address-value">
+                                    <span>0x1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t</span>
+                                    <button class="copy-button">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dynamic Content (Transactions or Profile) -->
+                <div class="right-column">
+                    <div class="dynamic-section">
+                        <!-- Transactions View (Default) -->
+                        <div class="history-card" id="transactions-view">
+                            <div class="history-header">
+                                <h3>Recent Transactions</h3>
+                            </div>
+                            <div class="transaction-list">
+                                <p class="no-transactions">No transactions</p>
+                            </div>
+                        </div>
+
+                        <!-- Profile View (Hidden by default) -->
+                        <div class="profile-card" id="profile-view" style="display: none;">
+                            <div class="profile-header">
+                                <h3>Profile Details</h3>
+                                <div class="header-actions">
+                                    <button class="back-button" id="back-to-transactions">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Back
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="profile-content">
+                               
+                                <div class="profile-details">
+                                    
+                                    <h1>Alex Johnson</h1>
+                                    <p>Email : alex.johnson@example.com</p>
+                                    <p>Gender : Male </p>
+                                    <p>DOB : March 15, 1990</p>
+                                    <p>Location : San Francisco, CA</p>
+                                </div>
+                                <div class="profile-actions">
+                                    <button class="edit-profile-button">Edit Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/dashboard.js"></script>
+</body>
+</html>
